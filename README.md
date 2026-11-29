@@ -1,4 +1,6 @@
-# Multi-Perspective Aspect Sentiment
+# :zap: Multi-Perspective Reasoning with Multi-Modal Large Language Models for Aspect-Based Sentiment Analysis
+
+This is the repository for **MCPR** (**M**ulti-perspective **C**ognitive **P**erspective **R**easoning), a training-free framework for improving multi-modal aspect-based sentiment analysis (MABSA) with multi-modal large language models (MLLMs). MCPR first employs identity-conditioned prompts to elicit diverse sentiment interpretations from different cognitive perspectives. Then, it integrates the resulting mappings based on the minimum set cover principle to maximize coverage while minimizing redundancy. Furthermore, MCPR introduces a generation projection strategy to reconcile conflicting predictions across perspectives and produce globally coherent sentiment outputs. Extensive experiments on three public MABSA benchmarks demonstrate that MCPR consistently outperforms strong baselines and state-of-the-art methods without any additional training or dataset-specific fine-tuning. For more details, please refer to our paper "[**MCPR: Multi-Perspective Cognitive Reasoning for Multi-modal Aspect-based Sentiment Analysis**]".
 
 在 Twitter2015 图文方面情感数据上，为三个视角各训练一个 LoRA，再用这三个适配器做多视角推理。最终标签由 generative projection 根据三个视角的引用和选项生成。
 
