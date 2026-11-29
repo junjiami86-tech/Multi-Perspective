@@ -16,32 +16,17 @@ pip install -r requirements.txt
 
 ```bash
 cd ./Multi-Perspective
-bash codellama_7b_weight_10_-07_pass@1_1.sh
+bash run_twitter2015_perspective_loras.sh
 ```
 
-在 Twitter2015 图文方面情感数据上，为三个视角各训练一个 LoRA，再用这三个适配器做多视角推理。最终标签由 generative projection 根据三个视角的引用和选项生成。
+### Data
 
-三个视角是：
+We provide the following datasets used in our experiments:
 
-- `psychologist`：识别间接、隐含的态度
-- `experiencer`：识别强烈、明确的态度
-- `bystander`：识别平淡态度，证据不足时偏向 neutral
-
-训练只监督金标选项 `A` / `B` / `C`。数据里没有金标引用片段。
-
-## 环境
-
-需要一张可运行 InternVL3.5-38B 4-bit 量化的 NVIDIA GPU，以及：
-
-```bash
-pip install -r requirements.txt
-```
-
-默认模型是 [OpenGVLab/InternVL3_5-38B-Flash](https://huggingface.co/OpenGVLab/InternVL3_5-38B-Flash)。已有本地权重时，用 `MODEL` 指向该目录。
-
-## 数据
-
-数据集请按原作者的许可自行准备，不要把图片和标注提交到这个仓库。目录需要是：
+- Evaluation benchmarks:
+  - [Twitter-2015](https://www.kaggle.com/datasets/mocmeo/data-twitter-2015-2017): The Twitter-2015 dataset consists of 5,338 image-text pairs collected from Twitter between 2014 and 2015. Each sample contains a tweet, its associated image, and aspect-level sentiment annotations. The dataset covers three sentiment polarities: positive, neutral, and negative, and is widely used to evaluate multimodal aspect-based sentiment analysis (MABSA) models.
+  - [Twitter-2017](https://www.kaggle.com/datasets/mocmeo/data-twitter-2015-2017): The Twitter-2017 dataset consists of 5,972 image-text pairs collected from Twitter between 2016 and 2017. Similar to Twitter-2015, each sample provides textual and visual information with aspect-level sentiment annotations across three sentiment categories: positive, neutral, and negative. It serves as another widely adopted benchmark for evaluating MABSA methods.
+  - [MSED](https://github.com/MSEDdataset/MSED): The MSED dataset contains 9,190 text-image pairs collected from various social media platforms and image-sharing websites, including Twitter, Getty Images, and Flickr. It provides fine-grained annotations for three sentiment classes, six emotion classes, and six desire classes, supporting multi-modal sentiment, emotion, and desire recognition.
 
 ```text
 data/twitter2015/
@@ -51,34 +36,12 @@ data/twitter2015/
   images/*.jpg
 ```
 
-`absa` 文件每 4 行一条样本：带 `$T$` 的文本、方面词、极性（`1` / `0` / `-1`）、图片文件名。
+### Model
 
-## 运行
+We provide the following models used in our experiments:
 
-在仓库根目录执行：
+- Models:
+  - [Qwen2.5-VL](https://huggingface.co/Qwen/Qwen2.5-VL-72B-Instruct): The Qwen2.5-VL model, developed by the Qwen team, is a family of multimodal large language models available in 3B, 7B, and 72B parameter sizes. It demonstrates strong capabilities in visual perception, image understanding, video analysis, and visual reasoning, making it suitable for various vision-language tasks. 
+  - [InternVL3.5-38B-Flash](https://huggingface.co/OpenGVLab/InternVL3_5-38B-Flash): The InternVL3.5-38B-Flash model, developed by the OpenGVLab team, is a 38.4-billion-parameter multimodal large language model. It integrates vision and language capabilities and employs a cascade reinforcement learning framework to enhance reasoning performance and inference efficiency across various multimodal tasks.
 
-```bash
-bash run_twitter2015_perspective_loras.sh
-```
-
-常用覆盖项：
-
-```bash
-MODEL=/path/to/InternVL3_5-38B-Flash \
-PYTHON=/path/to/python \
-CUDA_VISIBLE_DEVICES=0 \
-DATA=data/twitter2015 \
-OUTPUT=outputs/twitter2015_aspect_internvl35_38b_retrain \
-bash run_twitter2015_perspective_loras.sh
-```
-
-脚本会依次：
-
-1. 为 `psychologist`、`experiencer`、`bystander` 各训练一个 LoRA。对应目录里已有 `adapter_config.json` 时会跳过。
-2. 用三个视角 LoRA 生成观点，再做 projection。结果写到 `outputs/twitter2015_aspect_internvl35_38b_retrain/predictions_generative_projection_raw.jsonl`。
-
-如果 `OUTPUT/lora_adapter` 里还有一个单独的 LoRA，单视角和 projection 会加载它；否则这两步使用基座模型。
-
-## 不要提交的内容
-
-`.gitignore` 已排除 `data/`、`outputs/`、`result.txt`、`paper_fulltext.txt` 和 `.env`。权重、预测结果、数据集和密钥都留在本地。
+Please cite the paper and star this repo if you use MCPR and find it helpful. Feel free to contact mijunjia@hunnu.edu.cn or open an issue if you have any questions.
