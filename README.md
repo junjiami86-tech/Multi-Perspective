@@ -2,6 +2,23 @@
 
 This is the repository for **MCPR** (**M**ulti-perspective **C**ognitive **P**erspective **R**easoning), a training-free framework for improving multi-modal aspect-based sentiment analysis (MABSA) with multi-modal large language models (MLLMs). MCPR first employs identity-conditioned prompts to elicit diverse sentiment interpretations from different cognitive perspectives. Then, it integrates the resulting mappings based on the minimum set cover principle to maximize coverage while minimizing redundancy. Furthermore, MCPR introduces a generation projection strategy to reconcile conflicting predictions across perspectives and produce globally coherent sentiment outputs. Extensive experiments on three public MABSA benchmarks demonstrate that MCPR consistently outperforms strong baselines and state-of-the-art methods without any additional training or dataset-specific fine-tuning. For more details, please refer to our paper "[**MCPR: Multi-Perspective Cognitive Reasoning for Multi-modal Aspect-based Sentiment Analysis**]".
 
+<div align="center">
+    <img width="80%" alt="image" src="https://github.com/junjiami86-tech/Multi-Perspective/blob/main/image/QQ_2026-11-29_21-38-39.png">
+</div>
+
+### Environment
+
+```bash
+pip install -r requirements.txt
+```
+
+### Code
+
+```bash
+cd ./Multi-Perspective
+bash codellama_7b_weight_10_-07_pass@1_1.sh
+```
+
 在 Twitter2015 图文方面情感数据上，为三个视角各训练一个 LoRA，再用这三个适配器做多视角推理。最终标签由 generative projection 根据三个视角的引用和选项生成。
 
 三个视角是：
